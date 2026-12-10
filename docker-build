@@ -18,6 +18,11 @@ if [ -z "$tag" ]; then
   tag=$(git rev-parse --short HEAD)
 fi
 
+# Add +dirty suffix if there are uncommitted changes
+if [ -n "$(git status --porcelain)" ]; then
+  tag="$tag-dirty"
+fi
+
 # Output the tag being used
 echo "Using tag: $tag"
 
